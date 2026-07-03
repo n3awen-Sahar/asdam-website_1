@@ -2,19 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import Hero3DCanvas from "@/components/home/Hero3DCanvas";
 import Counter from "@/components/site/Counter";
+import FeatureIcon from "@/components/site/FeatureIcon";
 import { getSiteSettings } from "@/lib/site-data";
 import { listItems } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
-
-const FEATURE_ICONS: Record<string, string> = {
-  الجودة: "◆",
-  الابتكار: "✦",
-  "التسليم السريع": "➤",
-  الثقة: "◈",
-  الاعتماد: "✓",
-  "فريق احترافي": "◎",
-};
 
 export default function HomePage() {
   const settings = getSiteSettings();
@@ -85,56 +77,69 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* About snippet */}
-      <section className="bg-paper py-20">
-        <div className="mx-auto max-w-4xl px-5 text-center">
-          <span className="text-xs font-bold tracking-wide text-teal">من نحن</span>
-          <h2 className="mt-3 text-2xl font-extrabold text-ink sm:text-3xl">
-            أكثر من <bdi>{settings.yearsExperience}</bdi> عامًا في صناعة الزجاج المعماري
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-text-mute">
-            {settings.about}
-          </p>
-          <Link
-            href="/about"
-            className="focus-ring mt-6 inline-block rounded-full border border-line px-6 py-2.5 text-sm font-bold text-teal-deep transition-colors hover:bg-teal-soft"
-          >
-            المزيد عن الشركة ←
-          </Link>
-        </div>
-
-        {/* Counters */}
-        {settings.counters.length > 0 && (
-          <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-8 px-5 sm:grid-cols-4">
-            {settings.counters.map((c, i) => (
-              <Counter key={i} value={c.value} label={c.label} />
-            ))}
+      {/* About + Stats */}
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-2 lg:items-center lg:gap-20">
+          <div>
+            <span className="text-xs font-bold tracking-wide text-teal">من نحن</span>
+            <h2 className="mt-3 text-2xl font-extrabold leading-snug text-ink sm:text-3xl">
+              أكثر من <bdi>{settings.yearsExperience}</bdi> عامًا نبني واجهات المملكة زجاجًا وثقة
+            </h2>
+            <p className="mt-5 leading-relaxed text-text-mute">{settings.about}</p>
+            <Link
+              href="/about"
+              className="focus-ring mt-7 inline-flex items-center gap-2 rounded-full border border-line bg-white px-6 py-2.5 text-sm font-bold text-teal-deep transition-colors hover:bg-teal-soft"
+            >
+              المزيد عن الشركة
+              <span aria-hidden>←</span>
+            </Link>
           </div>
-        )}
+
+          {settings.counters.length > 0 && (
+            <div className="relative overflow-hidden rounded-3xl bg-ink">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(115deg, rgba(255,255,255,.09) 0 2px, transparent 2px 46px), repeating-linear-gradient(25deg, rgba(255,255,255,.07) 0 1px, transparent 1px 64px)",
+                }}
+              />
+              <div className="relative grid grid-cols-2 gap-3 p-3 sm:gap-4 sm:p-4">
+                {settings.counters.map((c, i) => (
+                  <div
+                    key={i}
+                    className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center sm:p-7"
+                  >
+                    <Counter value={c.value} label={c.label} dark />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Why Asdam */}
       {features.length > 0 && (
-        <section className="bg-white py-20">
+        <section className="bg-white py-20 sm:py-28">
           <div className="mx-auto max-w-6xl px-5">
-            <div className="text-center">
+            <div className="mx-auto max-w-xl text-center">
               <span className="text-xs font-bold tracking-wide text-teal">لماذا اسدام؟</span>
               <h2 className="mt-3 text-2xl font-extrabold text-ink sm:text-3xl">
                 خبرة صناعية تُبنى عليها الثقة
               </h2>
             </div>
-            <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((f) => (
                 <div
                   key={f.id}
-                  className="glass-card rounded-2xl border-line p-5 text-center transition-transform hover:-translate-y-1"
-                  style={{ borderColor: "var(--line)" }}
+                  className="group rounded-2xl border border-line bg-paper p-7 transition-all hover:-translate-y-1 hover:border-teal/30 hover:bg-white hover:shadow-lg hover:shadow-teal-soft"
                 >
-                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-teal-soft text-lg text-teal-deep">
-                    {FEATURE_ICONS[f.data.title] ?? "◆"}
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal text-white transition-transform group-hover:scale-110">
+                    <FeatureIcon title={f.data.title} className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-3 text-sm font-bold text-ink">{f.data.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-text-mute">
+                  <h3 className="mt-5 font-bold text-ink">{f.data.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-text-mute">
                     {f.data.description}
                   </p>
                 </div>
@@ -193,8 +198,15 @@ export default function HomePage() {
       )}
 
       {/* CTA */}
-      <section className="bg-ink py-16 text-center text-white">
-        <div className="mx-auto max-w-2xl px-5">
+      <section className="relative overflow-hidden bg-ink py-20 text-center text-white sm:py-24">
+        <Image
+          src="/uploads/seed/divider-glass-corridor.jpg"
+          alt=""
+          fill
+          className="object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/90 to-ink" />
+        <div className="relative mx-auto max-w-2xl px-5">
           <h2 className="text-2xl font-extrabold sm:text-3xl">
             لديك مشروع يحتاج زجاجًا معماريًا عالي الجودة؟
           </h2>

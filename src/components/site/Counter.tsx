@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 interface Props {
   value: string;
   label: string;
+  dark?: boolean;
 }
 
-export default function Counter({ value, label }: Props) {
+export default function Counter({ value, label, dark = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [display, setDisplay] = useState<string>(value.replace(/\d+/, "0"));
   const numeric = parseInt(value.replace(/[^\d]/g, ""), 10);
@@ -55,12 +56,25 @@ export default function Counter({ value, label }: Props) {
     return () => observer.disconnect();
   }, [numeric, prefix, suffix, value]);
 
+  // Purely numeric values (e.g. "1990", "+30") read as a big stat number.
+  // Text values (e.g. "مصنع متكامل") get a smaller, non-mono treatment so
+  // they don't break mid-word inside the narrow stat cards.
+  const isNumeric = !Number.isNaN(numeric);
+
   return (
     <div ref={ref} className="text-center">
-      <div className="font-mono text-3xl font-extrabold text-teal sm:text-4xl">
+      <div
+        className={
+          isNumeric
+            ? `font-mono text-3xl font-extrabold sm:text-4xl ${dark ? "text-white" : "text-teal"}`
+            : `text-lg font-bold sm:text-xl ${dark ? "text-white" : "text-teal"}`
+        }
+      >
         {display}
       </div>
-      <div className="mt-1.5 text-sm text-text-mute">{label}</div>
+      <div className={`mt-1.5 text-sm ${dark ? "text-white/60" : "text-text-mute"}`}>
+        {label}
+      </div>
     </div>
   );
 }
