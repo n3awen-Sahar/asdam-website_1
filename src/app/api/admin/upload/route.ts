@@ -36,12 +36,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const uploadsDir = path.join(process.cwd(), "public", "uploads");
+  // Written under data/ (not public/) so it lives on the same persistent
+  // volume as the database on real hosting — public/ is part of the build
+  // output and gets wiped/rebuilt on every deploy on most platforms.
+  const uploadsDir = path.join(process.cwd(), "data", "uploads");
   await fs.mkdir(uploadsDir, { recursive: true });
 
   const filename = `${randomUUID()}.${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
   await fs.writeFile(path.join(uploadsDir, filename), buffer);
 
-  return NextResponse.json({ url: `/uploads/${filename}` });
+  return NextResponse.json({ url: `/media/${filename}` });
 }

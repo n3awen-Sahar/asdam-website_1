@@ -46,8 +46,7 @@ next-env.d.ts
 /data/*.db-wal
 /data/*.db-shm
 
-# admin-uploaded images (generated at runtime); seed images are committed
-/public/uploads/*
-!/public/uploads/seed
-!/public/uploads/seed/**
-!/public/uploads/.gitkeep
+# admin-uploaded images (generated at runtime, lives on the persistent
+# volume in production); seed images under public/uploads/seed are
+# committed since they're part of the site's real content
+/data/uploads/
